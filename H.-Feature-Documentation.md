@@ -11,7 +11,7 @@ Details the implementation of each core feature in **Rhody-Route**, including fr
 * **Live Location:** `campus_location_tracker.dart` using `geolocator` with `user_location_dot` and `user_location_halo` map overlays
 * **Building Search:** Search bar (*"Search buildings, labs, or dining..."*) matching campus building names and common student aliases
 
-### Supported Campus Locations & Aliases (Observed in APK)
+### Supported Campus Locations & Aliases
 * **Academic & Administrative:**
   * `Ballentine Hall`
   * `Beaupre Center for Chemical and Forensic Sciences`
