@@ -11,7 +11,7 @@ Details the implementation of each core feature in **Rhody-Route**, including fr
 * **Live Location:** `campus_location_tracker.dart` using `geolocator` with `user_location_dot` and `user_location_halo` map overlays
 * **Building Search:** Search bar (*"Search buildings, labs, or dining..."*) matching campus building names and common student aliases
 
-### Supported Campus Locations & Aliases
+### Supported Campus Locations & Aliases (Observed in APK)
 * **Academic & Administrative:**
   * `Ballentine Hall`
   * `Beaupre Center for Chemical and Forensic Sciences`
@@ -50,6 +50,29 @@ Details the implementation of each core feature in **Rhody-Route**, including fr
 * `get_campus_route.dart` calculates walking routes along `campus_walkway` paths.
 * `get_campus_route_distance_meters.dart` and `get_campus_route_eta_minutes.dart` compute distance and **Estimated Walking Time**.
 * Users can toggle **"Avoid reported hazards during this time"** to reroute around active hazards from `hazard_collections` (displaying `"Route updated."` or `"No safe replacement route was found."` if no alternate path is available).
+
+```mermaid
+sequenceDiagram
+    actor Student
+    participant MapUI as CampusInteractiveMap
+    participant GPS as campus_location_tracker
+    participant DB as Firestore (hazard_collections)
+    participant Router as get_campus_route
+
+    Student->>MapUI: Search building & toggle "Avoid reported hazards"
+    MapUI->>GPS: Request current coordinates
+    GPS-->>MapUI: User LatLng (dot & halo)
+    MapUI->>DB: Query active hazards (Expired == false)
+    DB-->>MapUI: Hazard GeoPoints & metadata
+    MapUI->>Router: Compute walkway path excluding hazard zones
+    alt Safe path found
+        Router-->>MapUI: Polyline, distance (m), ETA (min)
+        MapUI-->>Student: Render route & "Route updated."
+    else All paths blocked
+        Router-->>MapUI: No valid path
+        MapUI-->>Student: Show "No safe replacement route was found."
+    end
+```
 
 ---
 

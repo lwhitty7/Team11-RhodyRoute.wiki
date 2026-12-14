@@ -52,6 +52,26 @@ Details the navigation and interaction patterns within **Rhody-Route**, showing 
 
 ## Session Flow
 
+```mermaid
+flowchart TD
+    Start(["App Launch"]) --> Auth["Sign Up / Login (/signUpAndLoginReal)"]
+    Auth -->|"@uri.edu Sign Up"| ProfileCreate["Profile Creation (/profileCreation)"]
+    Auth -->|"@uri.edu Log In"| Map["Campus Interactive Map (/campusInteractiveMap)"]
+    Auth -->|"Continue as Guest (Remote Config)"| Map
+    ProfileCreate --> Map
+
+    subgraph Nav["Primary Navigation (AppNavigationWidget)"]
+        Map <--> Shuttles["Shuttle Tracker (/shuttleTracker)"]
+        Map <--> Classes["Class Schedule List (/classScheduleList)"]
+        Map <--> Hazard["Hazard Report (/hazardReport)"]
+        Map <--> Profile["Profile Screen (/profileScreen)"]
+    end
+
+    Classes -->|"Add New Class"| AddClass["Add Class Schedule (/addClassSchedule)"]
+    AddClass -->|"Navigate to Class"| Map
+    Profile -->|"Feedback"| Survey["User Satisfaction Survey (/userSatisfactionSurvery)"]
+```
+
 * `Start` → `Sign Up / Sign In` (or `Continue as Guest`) → `Profile Creation` (new users) → `Campus Interactive Map`
 * `Campus Interactive Map` ↔ `Shuttle Tracker` ↔ `Class Schedule List` ↔ `Hazard Report` ↔ `Profile Screen`
 * `Class Schedule List` → `Add Class Schedule` → `Campus Interactive Map`
